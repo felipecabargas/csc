@@ -166,6 +166,12 @@ const T: Record<Lang, {
   },
 };
 
+const LEGAL: Record<Lang, { privacy: string; cookies: string }> = {
+  es: { privacy: "Privacidad", cookies: "Cookies" },
+  en: { privacy: "Privacy", cookies: "Cookie settings" },
+  da: { privacy: "Privatliv", cookies: "Cookie-indstillinger" },
+};
+
 // ── COMPONENT ────────────────────────────────────────────────────────────────
 
 const LandingPage: NextPage = () => {
@@ -603,9 +609,15 @@ const LandingPage: NextPage = () => {
               height={36}
               className="h-8 w-auto brightness-0 invert opacity-60"
             />
-            <p className="text-blue-400 text-xs">
-              &copy; {new Date().getFullYear()} Cabargas Solutions &amp; Consulting. {t.contact.rights}
-            </p>
+            <div className="flex flex-col sm:items-end gap-2">
+              <p className="text-blue-400 text-xs">
+                &copy; {new Date().getFullYear()} Cabargas Solutions &amp; Consulting. {t.contact.rights}
+              </p>
+              <div className="flex gap-4 text-xs">
+                <a href="/privacy" className="text-blue-300 hover:text-white transition-colors">{LEGAL[lang].privacy}</a>
+                <a href="#" data-consent-settings className="text-blue-300 hover:text-white transition-colors">{LEGAL[lang].cookies}</a>
+              </div>
+            </div>
           </div>
         </div>
       </footer>

@@ -31,3 +31,17 @@
     font-family: var(--font-source-serif), Georgia, serif;
   }
 }
+
+/* ── Consent bar (injected by /js/analytics.js) ── */
+.consent-bar { position: fixed; z-index: 60; left: 16px; right: 16px; bottom: 16px; margin: 0 auto; max-width: 640px;
+  display: flex; align-items: center; gap: 14px 18px; flex-wrap: wrap; padding: 14px 16px 14px 20px;
+  background: #0f2b4c; color: #fff; border-radius: 10px; box-shadow: 0 10px 40px rgba(15, 43, 76, .35);
+  font-family: var(--font-source-serif), Georgia, serif; }
+.consent-bar[hidden] { display: none; }
+.consent-bar p { flex: 1 1 260px; margin: 0; font-size: 14px; line-height: 1.5; color: #dbe7f5; }
+.consent-bar a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.consent-actions { display: flex; gap: 8px; }
+.consent-actions button { min-height: 36px; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600;
+  border: 1px solid #2e5484; background: transparent; color: #fff; cursor: pointer; }
+.consent-actions button.primary { background: #fff; color: #0f2b4c; border-color: #fff; }
+.consent-actions button:focus-visible { outline: 2px solid #93c5fd; outline-offset: 3px; }

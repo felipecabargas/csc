@@ -28,6 +28,7 @@ export default function RootLayout({
     <html lang="es">
       <body className={`${playfair.variable} ${sourceSerif.variable} font-serif bg-white text-gray-800 antialiased`}>
         {children}
+        <script src="/js/analytics.js" data-ga="G-LJBR3NCC0H" data-privacy="/privacy" defer />
       </body>
     </html>
   );
