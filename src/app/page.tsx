@@ -172,6 +172,111 @@ const LEGAL: Record<Lang, { privacy: string; cookies: string }> = {
   da: { privacy: "Privatliv", cookies: "Cookie-indstillinger" },
 };
 
+// ── CONTACT FORM ─────────────────────────────────────────────────────────────
+// Web3Forms (free plan) with three layers against bots: a hidden honeypot, a minimum
+// time on the form, and hCaptcha, which loads only once someone starts typing.
+
+const WEB3FORMS_KEY = "7ac0e4af-adb2-449f-844e-cc31baa6e58c";
+const MIN_SECONDS = 4;
+
+const FORM: Record<Lang, { sending: string; sent: string; sentSub: string; error: string; again: string; captcha: string }> = {
+  es: { sending: "Enviando…", sent: "Gracias, recibimos tu mensaje.", sentSub: "Te respondemos dentro de dos días hábiles.", error: "No se pudo enviar. Intenta de nuevo o escríbenos a contact@cabargas.consulting.", again: "Enviar otro mensaje", captcha: "Completa la verificación antes de enviar." },
+  en: { sending: "Sending…", sent: "Thanks, we got your message.", sentSub: "We reply within two working days.", error: "It didn't go through. Try again, or email contact@cabargas.consulting.", again: "Send another message", captcha: "Please complete the check before sending." },
+  da: { sending: "Sender…", sent: "Tak, vi har modtaget din besked.", sentSub: "Vi svarer inden for to hverdage.", error: "Beskeden blev ikke sendt. Prøv igen, eller skriv til contact@cabargas.consulting.", again: "Send en ny besked", captcha: "Gennemfør venligst tjekket, før du sender." },
+};
+
+type FormState = "idle" | "sending" | "sent" | "error" | "captcha";
+
+function ContactForm({ lang, t }: { lang: Lang; t: (typeof T)[Lang] }) {
+  const [state, setState] = useState<FormState>("idle");
+  const [startedAt] = useState(() => Date.now());
+  const [captchaLoaded, setCaptchaLoaded] = useState(false);
+  const f = FORM[lang];
+
+  const loadCaptcha = () => {
+    if (captchaLoaded) return;
+    setCaptchaLoaded(true);
+    const s = document.createElement("script");
+    s.src = "https://web3forms.com/client/script.js";
+    s.async = true;
+    s.defer = true;
+    document.body.appendChild(s);
+  };
+
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    // bots fill the hidden box, or submit faster than a person can type
+    if (data.get("botcheck") || (Date.now() - startedAt) / 1000 < MIN_SECONDS) {
+      setState("sent");
+      return;
+    }
+    if (!data.get("h-captcha-response")) {
+      setState("captcha");
+      return;
+    }
+    setState("sending");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: data });
+      const json = await res.json();
+      if (json.success) {
+        setState("sent");
+        form.reset();
+      } else {
+        setState("error");
+      }
+    } catch {
+      setState("error");
+    }
+  };
+
+  if (state === "sent") {
+    return (
+      <div className="bg-[#1a3d6b] border border-[#2e5484] rounded p-8" role="status">
+        <p className="font-display text-2xl font-bold mb-2">{f.sent}</p>
+        <p className="text-blue-200 text-sm mb-6">{f.sentSub}</p>
+        <button type="button" onClick={() => setState("idle")} className="text-sm underline underline-offset-4 text-blue-200 hover:text-white">
+          {f.again}
+        </button>
+      </div>
+    );
+  }
+
+  const field = "w-full bg-[#1a3d6b] border border-[#2e5484] text-white placeholder-blue-400 rounded px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-white";
+  return (
+    <form onSubmit={onSubmit} onFocus={loadCaptcha} className="space-y-4" noValidate={false}>
+      <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
+      <input type="hidden" name="subject" value="New message from cabargas.consulting" />
+      <input type="hidden" name="from_name" value="cabargas.consulting" />
+      {/* honeypot: hidden from people and screen readers, bots fill it */}
+      <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+      <div>
+        <label htmlFor="name" className="sr-only">Name</label>
+        <input type="text" name="name" id="name" placeholder={t.contact.namePlaceholder} required autoComplete="name" className={field} />
+      </div>
+      <div>
+        <label htmlFor="email" className="sr-only">Email</label>
+        <input type="email" name="email" id="email" placeholder={t.contact.emailPlaceholder} required autoComplete="email" className={field} />
+      </div>
+      <div>
+        <label htmlFor="message" className="sr-only">Message</label>
+        <textarea name="message" id="message" rows={5} placeholder={t.contact.msgPlaceholder} required className={`${field} resize-none`} />
+      </div>
+      <div className="h-captcha" data-captcha="true" />
+      {state === "captcha" && <p className="text-sm text-amber-200" role="alert">{f.captcha}</p>}
+      {state === "error" && <p className="text-sm text-red-200" role="alert">{f.error}</p>}
+      <button
+        type="submit"
+        disabled={state === "sending"}
+        className="w-full bg-white text-[#0f2b4c] font-semibold py-3 px-6 rounded hover:bg-blue-50 transition-colors duration-200 text-sm disabled:opacity-60"
+      >
+        {state === "sending" ? f.sending : t.contact.submit}
+      </button>
+    </form>
+  );
+}
+
 // ── COMPONENT ────────────────────────────────────────────────────────────────
 
 const LandingPage: NextPage = () => {
@@ -550,54 +655,7 @@ const LandingPage: NextPage = () => {
             </div>
 
             <div>
-              <form
-                action="https://formsubmit.co/felipe.cabargas@gmail.com"
-                method="POST"
-                className="space-y-4"
-              >
-                {/* Disable captcha page redirect, send as plain email */}
-                <input type="hidden" name="_captcha" value="false" />
-                <input type="hidden" name="_subject" value="New message from cabargas.consulting" />
-                <div>
-                  <label htmlFor="name" className="sr-only">Name</label>
-                  <input
-                    type="text"
-                    name="name"
-                    id="name"
-                    placeholder={t.contact.namePlaceholder}
-                    required
-                    className="w-full bg-[#1a3d6b] border border-[#2e5484] text-white placeholder-blue-400 rounded px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-white"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="email" className="sr-only">Email</label>
-                  <input
-                    type="email"
-                    name="email"
-                    id="email"
-                    placeholder={t.contact.emailPlaceholder}
-                    required
-                    className="w-full bg-[#1a3d6b] border border-[#2e5484] text-white placeholder-blue-400 rounded px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-white"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="message" className="sr-only">Message</label>
-                  <textarea
-                    name="message"
-                    id="message"
-                    rows={5}
-                    placeholder={t.contact.msgPlaceholder}
-                    required
-                    className="w-full bg-[#1a3d6b] border border-[#2e5484] text-white placeholder-blue-400 rounded px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-white resize-none"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="w-full bg-white text-[#0f2b4c] font-semibold py-3 px-6 rounded hover:bg-blue-50 transition-colors duration-200 text-sm"
-                >
-                  {t.contact.submit}
-                </button>
-              </form>
+              <ContactForm lang={lang} t={t} />
             </div>
           </div>
 
