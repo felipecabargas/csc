@@ -15,8 +15,17 @@ const sourceSerif = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
-  title: "Cabargas Solutions & Consulting",
-  description: "Business strategy and integrated technology solutions for sustainable growth.",
+  metadataBase: new URL("https://cabargas.consulting"),
+  title: "Transformación digital con IA para empresas en Chile | Cabargas Solutions & Consulting",
+  description: "Rediseño procesos con IA y dejo reglas claras: qué herramientas usar, con qué datos y quién responde. Con la Ley 21.719 en mente.",
+  openGraph: {
+    title: "Ayudo a tu empresa a trabajar mejor con IA, con reglas claras",
+    description: "Transformación de procesos y gobernanza de IA para empresas en Chile.",
+    url: "/",
+    siteName: "Cabargas Solutions & Consulting",
+    locale: "es_CL",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
