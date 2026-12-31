@@ -16,11 +16,11 @@ const sourceSerif = Source_Serif_4({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://cabargas.consulting"),
-  title: "Gobernanza de IA para empresas en Chile | Cabargas Solutions & Consulting",
-  description: "Ordeno el uso de IA en tu empresa en 4 semanas: qué herramientas usar, con qué datos y quién responde. Preparado para la Ley 21.719.",
+  title: "Transformación digital con IA para empresas en Chile | Cabargas Solutions & Consulting",
+  description: "Rediseño procesos con IA y dejo reglas claras: qué herramientas usar, con qué datos y quién responde. Con la Ley 21.719 en mente.",
   openGraph: {
-    title: "Ordeno el uso de IA en tu empresa en 4 semanas",
-    description: "Qué herramientas usar, con qué datos y quién responde. Sin frenar a tu equipo.",
+    title: "Ayudo a tu empresa a trabajar mejor con IA, con reglas claras",
+    description: "Transformación de procesos y gobernanza de IA para empresas en Chile.",
     url: "/",
     siteName: "Cabargas Solutions & Consulting",
     locale: "es_CL",

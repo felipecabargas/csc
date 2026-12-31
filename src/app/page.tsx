@@ -26,9 +26,9 @@ const T: Record<Lang, {
   es: {
     nav: { problem: "El problema", services: "Servicios", how: "Cómo funciona", about: "Quién soy", contact: "Contacto", cta: "Agendar 30 minutos" },
     hero: {
-      eyebrow: "Gobernanza de IA para empresas en Chile",
-      heading: "Ordeno el uso de IA en tu empresa en 4 semanas, sin frenar a tu equipo.",
-      sub: "Tu equipo ya usa IA. Te ayudo a definir qué herramientas se usan, con qué datos y quién responde.",
+      eyebrow: "Transformación digital con IA para empresas en Chile",
+      heading: "Ayudo a tu empresa a trabajar mejor con IA, con reglas claras.",
+      sub: "Rediseño contigo los procesos donde la IA sí ahorra tiempo, y dejo definido qué herramientas se usan, con qué datos y quién responde.",
       btnTalk: "Agendar 30 minutos",
       btnServices: "Ver servicios",
       note: "Para empresas de 30 a 200 personas que manejan datos de clientes.",
@@ -37,20 +37,21 @@ const T: Record<Lang, {
       eyebrow: "El problema",
       heading: "Tres preguntas que tu empresa debería poder responder hoy.",
       questions: [
-        "¿Qué herramientas de IA usa tu equipo, y cuáles aprobó alguien?",
-        "¿Qué datos de clientes han terminado pegados ahí?",
+        "¿Qué procesos mejoraron de verdad desde que tu equipo usa IA?",
+        "¿Qué datos de clientes han terminado pegados en esas herramientas?",
         "Si algo sale mal, ¿quién responde?",
       ],
-      p: "Si no tienes las tres respuestas, no necesitas prohibir la IA. Necesitas reglas cortas que la gente pueda seguir.",
+      p: "Si no tienes las tres respuestas, no necesitas comprar más herramientas ni prohibir la IA. Necesitas elegir bien dónde usarla y tener reglas cortas que la gente pueda seguir.",
       law: "Y hay una fecha: la Ley 21.719 de protección de datos personales entra en vigencia el 15 de octubre de 2027.",
     },
     services: {
       eyebrow: "Servicios",
       heading: "Empieza chico. Sigue solo si te sirve.",
-      sub: "El diagnóstico y el sprint tienen precio fijo, acordado antes de empezar.",
+      sub: "Partimos por el diagnóstico. De ahí sale si conviene ordenar primero, transformar un proceso o las dos cosas. Todo proyecto tiene precio fijo, acordado antes de empezar.",
       offers: [
-        { tag: "Para empezar", title: "Diagnóstico de IA y datos", time: "1 semana", desc: "Una foto clara de cómo se usa la IA hoy en tu empresa y qué conviene arreglar primero.", items: ["Entrevistas con las personas clave", "Lista de herramientas y datos en uso", "Los riesgos principales, en orden de prioridad"] },
-        { tag: "Principal", title: "Sprint de gobernanza de IA", time: "4 semanas", desc: "Las reglas, los responsables y los documentos para usar IA con orden.", items: ["Política de uso de IA que tu equipo entienda", "Registro de casos de uso y riesgos", "Un responsable por cada caso", "Brechas frente a la Ley 21.719 y plan para cerrarlas"] },
+        { tag: "Para empezar", title: "Diagnóstico de IA y datos", time: "1 semana", desc: "Una foto clara de cómo se usa la IA hoy en tu empresa y dónde conviene partir.", items: ["Entrevistas con las personas clave", "Lista de herramientas y datos en uso", "Los procesos con más potencial y los riesgos principales, en orden de prioridad"] },
+        { tag: "Para transformar", title: "Transformación de procesos con IA", time: "8 a 12 semanas", desc: "Tomamos un proceso que hoy consume tiempo y lo rediseñamos con IA, junto al equipo que lo usa.", items: ["Un proceso a la vez, elegido por su impacto", "Piloto con el equipo real", "Medición antes y después", "Capacitación y documentación para que siga sin mí"] },
+        { tag: "Para ordenar", title: "Sprint de gobernanza de IA", time: "4 semanas", desc: "Las reglas, los responsables y los documentos para usar IA con orden.", items: ["Política de uso de IA que tu equipo entienda", "Registro de casos de uso y riesgos", "Un responsable por cada caso", "Brechas frente a la Ley 21.719 y plan para cerrarlas"] },
         { tag: "Para seguir", title: "Asesoría mensual", time: "Mes a mes", desc: "Acompañamiento a la gerencia cuando aparecen herramientas, proveedores o casos nuevos.", items: ["Una sesión al mes con la gerencia", "Revisión de herramientas y proveedores", "Consultas por escrito entre sesiones"] },
       ],
       legal: "No doy asesoría legal. Lo que requiera revisión jurídica lo ve tu abogado, y le entrego el material ordenado.",
@@ -90,9 +91,9 @@ const T: Record<Lang, {
   en: {
     nav: { problem: "The problem", services: "Services", how: "How it works", about: "About me", contact: "Contact", cta: "Book 30 minutes" },
     hero: {
-      eyebrow: "AI governance for companies in Chile",
-      heading: "I get your company's AI use in order in 4 weeks, without slowing your team down.",
-      sub: "Your team already uses AI. I help you decide which tools to use, with what data, and who's accountable.",
+      eyebrow: "AI-led digital transformation for companies in Chile",
+      heading: "I help your company work better with AI, with clear rules.",
+      sub: "We redesign the processes where AI really saves time, and settle which tools to use, with what data, and who's accountable.",
       btnTalk: "Book 30 minutes",
       btnServices: "See services",
       note: "For companies of 30 to 200 people that handle customer data.",
@@ -101,20 +102,21 @@ const T: Record<Lang, {
       eyebrow: "The problem",
       heading: "Three questions your company should be able to answer today.",
       questions: [
-        "Which AI tools does your team use, and which did someone approve?",
-        "What customer data has ended up pasted in there?",
+        "Which processes have really improved since your team started using AI?",
+        "What customer data has ended up pasted into those tools?",
         "If something goes wrong, who's accountable?",
       ],
-      p: "If you don't have all three answers, you don't need to ban AI. You need short rules people can follow.",
+      p: "If you don't have all three answers, you don't need to buy more tools or ban AI. You need to choose well where to use it, and short rules people can follow.",
       law: "And there's a date: Chile's personal data protection law (Ley 21.719) takes effect on October 15, 2027.",
     },
     services: {
       eyebrow: "Services",
       heading: "Start small. Continue only if it helps.",
-      sub: "The assessment and the sprint have a fixed price, agreed before we start.",
+      sub: "We start with the assessment. It shows whether to set the rules first, transform a process, or both. Every project has a fixed price, agreed before we start.",
       offers: [
-        { tag: "To start", title: "AI and data assessment", time: "1 week", desc: "A clear picture of how your company uses AI today and what to fix first.", items: ["Interviews with key people", "List of tools and data in use", "The main risks, in order of priority"] },
-        { tag: "Main service", title: "AI governance sprint", time: "4 weeks", desc: "The rules, owners and documents to use AI in an orderly way.", items: ["An AI use policy your team understands", "Register of use cases and risks", "One owner per use case", "Gaps against Ley 21.719 and a plan to close them"] },
+        { tag: "To start", title: "AI and data assessment", time: "1 week", desc: "A clear picture of how your company uses AI today and where to start.", items: ["Interviews with key people", "List of tools and data in use", "The processes with most potential and the main risks, in order of priority"] },
+        { tag: "To transform", title: "Process transformation with AI", time: "8 to 12 weeks", desc: "We take a process that eats up time today and redesign it with AI, together with the team that uses it.", items: ["One process at a time, chosen for its impact", "A pilot with the real team", "Measurement before and after", "Training and documentation so it runs without me"] },
+        { tag: "To set the rules", title: "AI governance sprint", time: "4 weeks", desc: "The rules, owners and documents to use AI in an orderly way.", items: ["An AI use policy your team understands", "Register of use cases and risks", "One owner per use case", "Gaps against Ley 21.719 and a plan to close them"] },
         { tag: "To continue", title: "Monthly advisory", time: "Month to month", desc: "Support for management when new tools, vendors or use cases come up.", items: ["One session a month with management", "Review of tools and vendors", "Written questions between sessions"] },
       ],
       legal: "I don't give legal advice. Anything that needs legal review goes to your lawyer, and I hand over the material in order.",
@@ -154,9 +156,9 @@ const T: Record<Lang, {
   da: {
     nav: { problem: "Problemet", services: "Ydelser", how: "Sådan foregår det", about: "Om mig", contact: "Kontakt", cta: "Book 30 minutter" },
     hero: {
-      eyebrow: "AI-governance for virksomheder i Chile",
-      heading: "Jeg får styr på jeres brug af AI på 4 uger, uden at bremse teamet.",
-      sub: "Jeres team bruger allerede AI. Jeg hjælper jer med at beslutte, hvilke værktøjer I bruger, med hvilke data, og hvem der har ansvaret.",
+      eyebrow: "Digital transformation med AI for virksomheder i Chile",
+      heading: "Jeg hjælper jer med at arbejde bedre med AI, med klare regler.",
+      sub: "Vi gentænker de processer, hvor AI virkelig sparer tid, og aftaler, hvilke værktøjer I bruger, med hvilke data, og hvem der har ansvaret.",
       btnTalk: "Book 30 minutter",
       btnServices: "Se ydelser",
       note: "For virksomheder med 30 til 200 medarbejdere, der håndterer kundedata.",
@@ -165,20 +167,21 @@ const T: Record<Lang, {
       eyebrow: "Problemet",
       heading: "Tre spørgsmål, jeres virksomhed bør kunne svare på i dag.",
       questions: [
-        "Hvilke AI-værktøjer bruger jeres team, og hvilke har nogen godkendt?",
-        "Hvilke kundedata er blevet sat ind i dem?",
+        "Hvilke processer er reelt blevet bedre, siden jeres team begyndte at bruge AI?",
+        "Hvilke kundedata er blevet sat ind i værktøjerne?",
         "Hvem har ansvaret, hvis noget går galt?",
       ],
-      p: "Mangler I et af de tre svar, behøver I ikke forbyde AI. I har brug for korte regler, som folk kan følge.",
+      p: "Mangler I et af de tre svar, behøver I hverken købe flere værktøjer eller forbyde AI. I skal vælge rigtigt, hvor I bruger den, og have korte regler, som folk kan følge.",
       law: "Og der er en dato: Chiles lov om beskyttelse af persondata (Ley 21.719) træder i kraft den 15. oktober 2027.",
     },
     services: {
       eyebrow: "Ydelser",
       heading: "Start småt. Fortsæt kun, hvis det hjælper.",
-      sub: "Analysen og sprintet har en fast pris, som aftales, før vi går i gang.",
+      sub: "Vi starter med analysen. Den viser, om I først skal have regler på plads, ændre en proces eller begge dele. Alle projekter har en fast pris, som aftales, før vi går i gang.",
       offers: [
-        { tag: "Til at starte med", title: "Analyse af AI og data", time: "1 uge", desc: "Et klart billede af, hvordan I bruger AI i dag, og hvad I bør rette først.", items: ["Interviews med nøglepersoner", "Liste over værktøjer og data i brug", "De vigtigste risici i prioriteret rækkefølge"] },
-        { tag: "Hovedydelse", title: "Sprint i AI-governance", time: "4 uger", desc: "Reglerne, de ansvarlige og dokumenterne til at bruge AI med orden.", items: ["En AI-politik, som teamet forstår", "Oversigt over anvendelser og risici", "Én ansvarlig pr. anvendelse", "Mangler i forhold til Ley 21.719 og en plan for at lukke dem"] },
+        { tag: "Til at starte med", title: "Analyse af AI og data", time: "1 uge", desc: "Et klart billede af, hvordan I bruger AI i dag, og hvor I bør starte.", items: ["Interviews med nøglepersoner", "Liste over værktøjer og data i brug", "Processerne med størst potentiale og de vigtigste risici i prioriteret rækkefølge"] },
+        { tag: "Til at forandre", title: "Forandring af processer med AI", time: "8 til 12 uger", desc: "Vi tager en proces, der koster tid i dag, og gentænker den med AI sammen med det team, der bruger den.", items: ["Én proces ad gangen, valgt efter effekt", "Pilot med det rigtige team", "Måling før og efter", "Oplæring og dokumentation, så det kører uden mig"] },
+        { tag: "Til at få styr på det", title: "Sprint i AI-governance", time: "4 uger", desc: "Reglerne, de ansvarlige og dokumenterne til at bruge AI med orden.", items: ["En AI-politik, som teamet forstår", "Oversigt over anvendelser og risici", "Én ansvarlig pr. anvendelse", "Mangler i forhold til Ley 21.719 og en plan for at lukke dem"] },
         { tag: "Til at fortsætte", title: "Månedlig rådgivning", time: "Måned for måned", desc: "Støtte til ledelsen, når der kommer nye værktøjer, leverandører eller anvendelser.", items: ["Ét møde om måneden med ledelsen", "Gennemgang af værktøjer og leverandører", "Skriftlige spørgsmål mellem møderne"] },
       ],
       legal: "Jeg giver ikke juridisk rådgivning. Det, der kræver juridisk gennemgang, tager jeres advokat sig af, og jeg afleverer materialet ordnet.",
@@ -581,9 +584,9 @@ const LandingPage: NextPage = () => {
             <h2 className="font-display text-3xl md:text-4xl font-bold text-[#0f2b4c]">{t.services.heading}</h2>
             <p className="mt-4 mb-14 text-gray-600 leading-relaxed">{t.services.sub}</p>
 
-            <div className="grid lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+            <div className="grid md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
               {t.services.offers.map((o, i) => {
-                const main = i === 1;
+                const main = i === 1 || i === 2;
                 return (
                   <div key={o.title} className={`rounded-lg p-8 ${main ? "bg-[#0f2b4c] text-white" : "bg-white text-[#0f2b4c]"}`}>
                     <p className={`text-sm mb-6 ${main ? "text-blue-200" : "text-[#2e5484]"}`}>{o.tag} · {o.time}</p>
