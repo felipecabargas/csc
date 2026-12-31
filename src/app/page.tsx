@@ -707,11 +707,11 @@ const LandingPage: NextPage = () => {
 
           <div className="mt-16 pt-8 border-t border-[#1a3d6b] flex flex-col sm:flex-row justify-between items-center gap-4">
             <Image
-              src="/logo.png"
+              src="/logo-white.png"
               alt="Cabargas Solutions & Consulting"
-              width={140}
-              height={36}
-              className="h-8 w-auto brightness-0 invert opacity-60"
+              width={1773}
+              height={726}
+              className="h-12 w-auto opacity-90"
             />
             <div className="flex flex-col sm:items-end gap-2">
               <p className="text-blue-400 text-xs">
